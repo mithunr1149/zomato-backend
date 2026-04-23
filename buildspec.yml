@@ -1,0 +1,32 @@
+version: 0.2
+
+phases:
+install:
+runtime-versions:
+java: corretto17
+commands:
+- echo "Installing Maven (if not present)"
+- mvn -version
+
+pre_build:
+commands:
+- echo "Starting pre-build phase"
+- echo "Current directory:"
+- pwd
+- echo "Listing files:"
+- ls -la
+
+build:
+commands:
+- echo "Build started on $(date)"
+- mvn clean package -DskipTests
+- echo "Build completed"
+
+post_build:
+commands:
+- echo "Post build phase completed on $(date)"
+
+artifacts:
+files:
+- target/ZomatoBackend*.jar
+discard-paths: yes
