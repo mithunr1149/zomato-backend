@@ -19,8 +19,8 @@ commands:
 build:
 commands:
 - echo "Build started on $(date)"
-- mvn clean package -DskipTests
-- echo "Build completed"
+- mvn clean package -DskipTests\
+]{P 765433dghj][poirt ewa i- echo "Build completed"
 
 post_build:
 commands:
